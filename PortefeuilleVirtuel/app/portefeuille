@@ -1,0 +1,21 @@
+class Portefeuille:
+    def __init__(self, proprietaire):
+        self.proprietaire = proprietaire
+        self.solde = 0
+
+    def depot(self, montant):
+        if montant > 0:
+            self.solde += montant
+            print(f"💰 Dépôt de {montant} effectué. Nouveau solde : {self.solde}")
+        else:
+            print("❌ Le montant doit être supérieur à zéro.")
+
+    def retrait(self, montant):
+        if 0 < montant <= self.solde:
+            self.solde -= montant
+            print(f"💸 Retrait de {montant} effectué. Nouveau solde : {self.solde}")
+        else:
+            print("❌ Montant invalide ou solde insuffisant.")
+
+    def afficher_solde(self):
+        print(f"🔎 Solde actuel de {self.proprietaire} : {self.solde}")
